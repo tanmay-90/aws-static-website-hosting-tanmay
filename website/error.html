@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+  Error document for S3 static website hosting.
+  S3 shows this page when the requested file does not exist.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Tanmay Belsare</title>
+
+  <!-- Absolute path: this page can be shown for ANY missing URL,
+       so a relative path like css/style.css would break. -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="error-page">
+
+  <main class="error-box">
+    <p class="error-code">404</p>
+    <h1>This file is not in the bucket.</h1>
+    <p>
+      S3 looked for the page you asked for and found nothing, so it returned
+      this error document instead.
+    </p>
+    <p>Check the address for typing mistakes, or go back to the home page.</p>
+    <a class="button" href="/index.html">Go to the home page</a>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Project : AWS Static Website Hosting
+  Author  : Tanmay Ganesh Belsare (Intern ID: CIS1281)
+  Purpose : Home page served directly from an Amazon S3 bucket
+            using S3 static website hosting.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A static website hosted on Amazon S3 - internship project.">
+  <title>Hosted on Amazon S3 | Tanmay Belsare</title>
+
+  <!-- External stylesheet (relative path: works locally and on S3) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <span class="brand">aws-static-website-hosting</span>
+    <nav aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#check">Live check</a>
+    </nav>
+  </header>
+
+  <!-- ===== Hero: the page explains where it lives ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>You are reading a file<br>stored in an S3 bucket.</h1>
+      <p class="lead">
+        There is no web server behind this page. Amazon S3 keeps the files,
+        and its static website hosting feature hands them to your browser.
+      </p>
+      <a class="button" href="#check">Check how this page reached you</a>
+    </div>
+
+    <!-- File tree that mirrors the real bucket contents -->
+    <figure class="bucket" aria-label="Files inside the S3 bucket">
+      <figcaption>S3 bucket &middot; ap-south-1 (Mumbai)</figcaption>
+      <pre>
+<span class="dir">/</span>
+<span class="file active">index.html</span>   <span class="note">you are here</span>
+<span class="file">error.html</span>   <span class="note">shown for missing pages</span>
+<span class="dir">css/</span>
+  <span class="file">style.css</span>
+<span class="dir">js/</span>
+  <span class="file">script.js</span></pre>
+    </figure>
+  </section>
+
+  <main>
+    <!-- ===== How it works (a real sequence, so steps are numbered) ===== -->
+    <section id="how" class="block">
+      <h2>How this page got to you</h2>
+      <ol class="steps">
+        <li>
+          <h3>Your browser asks</h3>
+          <p>You opened the bucket's website address. The browser sends an HTTP request to the S3 website endpoint.</p>
+        </li>
+        <li>
+          <h3>S3 finds the file</h3>
+          <p>S3 looks in the bucket. For the root address it returns the index document, <code>index.html</code>.</p>
+        </li>
+        <li>
+          <h3>The bucket policy allows it</h3>
+          <p>A policy grants everyone read-only access (<code>s3:GetObject</code>), so S3 is allowed to send the file.</p>
+        </li>
+        <li>
+          <h3>Missing page? Error document</h3>
+          <p>If the address does not match a file, S3 returns <code>error.html</code>. Try
+             <a href="this-page-does-not-exist">a page that does not exist</a>.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" class="block">
+      <h2>What was used</h2>
+      <dl class="services">
+        <dt>Amazon S3</dt>
+        <dd>Stores the website files as objects inside a bucket.</dd>
+        <dt>Static website hosting</dt>
+        <dd>An S3 setting that serves the bucket as a website with an index and an error document.</dd>
+        <dt>Bucket policy</dt>
+        <dd>A JSON rule that allows public read access to the files.</dd>
+        <dt>HTML, CSS, JavaScript</dt>
+        <dd>The three file types that make up this site.</dd>
+      </dl>
+    </section>
+
+    <!-- ===== Live check (filled in by js/script.js) ===== -->
+    <section id="check" class="block">
+      <h2>Live check</h2>
+      <p>Press the button to read details of this page load, taken from your browser.</p>
+      <button id="check-btn" class="button" type="button">Run check</button>
+      <dl id="result" class="result" hidden></dl>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>Tanmay Ganesh Belsare &middot; Intern ID CIS1281 &middot; Cloud Computing</p>
+    <p>Codtech IT Solutions Private Limited &middot; <span id="year"></span></p>
+  </footer>
+
+  <!-- JavaScript file (loaded last so the page elements already exist) -->
+  <script src="js/script.js"></script>
+</body>
+</html>
